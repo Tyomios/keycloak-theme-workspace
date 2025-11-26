@@ -1,0 +1,56 @@
+* {
+    margin: 0;
+    padding: 0px;
+    font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    box-sizing: border-box;
+}
+
+.circles-background-portal {
+    background-image: radial-gradient(
+            circle at 0% 100%,
+            #c8f0d6 0,
+            #c8f0d6 45%,
+            transparent calc(45% + 1px)
+    ),
+    radial-gradient(
+            circle at 100% 0%,
+            #c6e1f2 0,
+            #c6e1f2 45%,
+            transparent calc(45% + 1px)
+    );
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    overflow: hidden;
+}
+
+.circles-background-dialog {
+    background-image: radial-gradient(
+            circle at 0vw 92svh,
+            #c8f0d6 0,
+            #c8f0d6 45vw,
+            transparent calc(45vw + 1px)
+    ),
+    radial-gradient(
+            circle at 100vw 0svh,
+            #c6e1f2 0,
+            #c6e1f2 40vw,
+            transparent calc(40vw + 1px)
+    );
+}
+
+
+@media (max-width: 600px) {
+    .circles-background-portal {
+        background-size: 150% 150%;
+        background-position: center;
+    }
+}
+
+html, body, #root {
+    height: 100%;
+    overflow-x: hidden;
+}
+
