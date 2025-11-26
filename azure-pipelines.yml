@@ -1,0 +1,35 @@
+﻿trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  DOCKER_IMAGE: '$(DOCKER_REGISTRY)/keycloak-custom'
+  BUILD_NUMBER: '$(Build.BuildId)'
+
+stages:
+  - stage: BuildAndPush
+    displayName: 'Build and Push'
+    jobs:
+      - job: BuildAndPushImage
+        displayName: 'Build and Push Docker Image'
+        steps:
+          - checkout: self
+          
+          - script: |
+              docker login $(DOCKER_REGISTRY) -u $(DOCKER_USER) -p $(DOCKER_TOKEN)
+            displayName: 'Authenticate at Container Registry'
+          
+          - task: Docker@2
+            displayName: 'Build and Push Docker Image'
+            inputs:
+              command: 'buildAndPush'
+              repository: '$(DOCKER_IMAGE)'
+              Dockerfile: 'Dockerfile'
+              buildContext: '$(Build.SourcesDirectory)'
+              tags: |
+                latest
+                $(BUILD_NUMBER)
